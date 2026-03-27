@@ -1,0 +1,152 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#ffecd2,#fcb69f);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;overflow:hidden;}
+.card{background:white;padding:36px 28px;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,0.15);text-align:center;max-width:420px;width:100%;}
+.emoji{font-size:64px;display:block;margin-bottom:10px;animation:bounce 1.2s infinite alternate;}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+h1{font-size:22px;color:#333;margin-bottom:6px;}
+.sub{color:#888;font-size:14px;margin-bottom:20px;line-height:1.6;}
+.quote-box{background:#fff8e1;border-left:4px solid #ff9800;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:14px;color:#e65100;line-height:1.6;min-height:60px;display:flex;align-items:center;justify-content:center;}
+@keyframes slidein{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:translateY(0)}}
+.counter{font-size:12px;color:#bbb;margin-bottom:16px;}
+.counter span{font-weight:700;color:#ff7043;}
+.btn{padding:13px 28px;border:none;border-radius:12px;font-size:15px;font-weight:700;margin:6px;cursor:pointer;}
+.yes{background:linear-gradient(135deg,#00b09b,#96c93d);color:white;}
+.no{background:linear-gradient(135deg,#ff416c,#ff4b2b);color:white;}
+
+#timeCard{display:none;}
+#timeCard h2{font-size:20px;color:#333;margin-bottom:4px;margin-top:10px;}
+#timeCard .tsub{font-size:13px;color:#888;margin-bottom:16px;}
+.time-area{position:relative;width:100%;height:260px;border:1.5px dashed #ffe0b2;border-radius:16px;background:#fffdf9;overflow:hidden;}
+.tbtn{position:absolute;padding:12px 22px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.12);transition:left .2s ease,top .2s ease;white-space:nowrap;}
+#btnMrg{background:linear-gradient(135deg,#f093fb,#f5576c);color:white;left:50%;top:50%;transform:translate(-50%,-50%);}
+#btnAfn{background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;left:20px;top:20px;}
+#btnEvg{background:linear-gradient(135deg,#f7971e,#ffd200);color:#333;right:20px;bottom:20px;}
+.esc-msg{font-size:12px;color:#ff7043;margin-top:10px;min-height:18px;font-style:italic;}
+.hint{font-size:11px;color:#ccc;margin-top:6px;}
+
+.final-card{display:none;text-align:center;}
+.big{font-size:68px;animation:spin .6s ease;}
+@keyframes spin{0%{transform:rotate(-20deg) scale(.5)}100%{transform:rotate(0deg) scale(1)}}
+.final-card h2{font-size:22px;margin:10px 0 8px;}
+.final-card p{color:#666;font-size:14px;line-height:1.8;}
+.hearts{font-size:26px;letter-spacing:5px;margin-top:12px;animation:pulse 1s infinite alternate;}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.15)}}
+</style>
+
+<!-- Main screen -->
+<div class="card" id="mainCard">
+  <span class="emoji" id="emj">🥺</span>
+  <h1>Hey Wifey! 💕</h1>
+  <p class="sub">Have you finished at mom's house?<br>Are you coming home? 😄</p>
+  <div class="quote-box" id="qbox">Husband at home checking the door every 5 minutes like a lost puppy 🐶</div>
+  <div class="counter">You've said "Not yet" <span id="cnt">0</span> time(s) 😭</div>
+  <div>
+    <button class="btn yes" onclick="yesClicked()">✅ Yes I'm coming!</button>
+    <button class="btn no" onclick="noClicked()">😬 Not yet...</button>
+  </div>
+</div>
+
+<!-- Time screen -->
+<div class="card" id="timeCard">
+  <span style="font-size:46px;">🕐</span>
+  <h2>When are you coming? 😏</h2>
+  <p class="tsub">Choose your arrival time...</p>
+  <div class="time-area" id="timeArea">
+    <button class="tbtn" id="btnMrg" onclick="pickMorning()">🌅 Morning</button>
+    <button class="tbtn" id="btnAfn" onmouseenter="runAway('btnAfn')" ontouchstart="runAway('btnAfn')" onclick="runAway('btnAfn')">🌤️ Afternoon</button>
+    <button class="tbtn" id="btnEvg" onmouseenter="runAway('btnEvg')" ontouchstart="runAway('btnEvg')" onclick="runAway('btnEvg')">🌇 Evening</button>
+  </div>
+  <div class="esc-msg" id="escMsg"></div>
+  <div class="hint">💡 Hint: only one button actually works 😇</div>
+</div>
+
+<!-- Morning final -->
+<div class="card final-card" id="mrgCard">
+  <div class="big">🎉</div>
+  <h2 style="color:#f5576c;">Morning!! Yesss!! 🌅</h2>
+  <p>Husband is already combing his hair. 💇<br>
+  Tea is brewing. Snacks are ready. 🍵🍪<br>
+  House is being cleaned at lightning speed. 🧹💨<br>
+  He set 6 alarms just to be sure. ⏰😂</p>
+  <div class="hearts">❤️ 🥳 ❤️</div>
+</div>
+
+<script>
+const quotes=[
+  "Husband checking WhatsApp last seen every 30 seconds... 👀",
+  "He cooked Maggi 3 times waiting. All 3 times he ate alone. 😢",
+  "The pillow next to him is named 'Temporary Wife' 😭",
+  "He checked the door 47 times. The door is tired now. 🚪",
+  "He called mom asking if you forgot the way home. Mom laughed. 📞",
+  "Google Maps open. Home pinned as 'Come Back Please' 🗺️",
+  "He's watching your wedding video and crying softly 🎥😢",
+  "Power cuts, mosquitoes, and no wife. Surviving. Barely. 😤",
+  "He's talking to your photo on the wall. No reply received. 🖼️",
+  "He ordered food. Kept half for you. It got cold. 🍱",
+  "He sent 3 'reached?' texts. No reply. Heart shattered. 💔",
+  "Local tea stall uncle asking 'bhabhi nahi aayi kya?' 😂",
+  "He Googled 'how to make wife come home faster' 🔍",
+  "WiFi working. Power there. But no wife. Life is meaningless. 📡",
+  "He cleaned the whole house. Then messed it. Cleaned again. 🧹",
+  "Neighbours sent sambar out of pity. He cried a little. 🍲",
+  "He's staring at the gate. The gate feels uncomfortable. 🚧",
+  "He taught the fan how to talk. It only says 'whoosh'. 😞",
+  "He called doctor: is loneliness a medical condition? It is. 🏥",
+  "He wrote a poem about waiting. It's 4 pages long. 📝"
+];
+const runMsgs=[
+  "Nope! Not today! 🏃💨",
+  "Afternoon ran away 😂",
+  "Evening said bye bye! 👋",
+  "Too slippery! 😝",
+  "Can't click me! 😜",
+  "Choose Morning la! 😇",
+  "Running running... 🏃‍♀️",
+  "Husband did this 😂",
+  "This button has trust issues 😳",
+  "Try Morning instead! 💕"
+];
+let count=0, escCount=0;
+const emojis=["🥺","😢","😭","🥹","😩","😫","🤧","😔","🙃","😤","🫠"];
+
+function noClicked(){
+  count++;
+  document.getElementById('cnt').textContent=count;
+  const qb=document.getElementById('qbox');
+  qb.style.animation='none';
+  setTimeout(()=>{
+    qb.textContent=quotes[(count-1)%quotes.length];
+    qb.style.animation='slidein .4s ease';
+    document.getElementById('emj').textContent=emojis[count%emojis.length];
+  },50);
+}
+
+function yesClicked(){
+  document.getElementById('mainCard').style.display='none';
+  document.getElementById('timeCard').style.display='block';
+}
+
+function runAway(id){
+  const area=document.getElementById('timeArea');
+  const btn=document.getElementById(id);
+  const aw=area.offsetWidth, ah=area.offsetHeight;
+  const bw=btn.offsetWidth+10, bh=btn.offsetHeight+10;
+  const maxX=aw-bw, maxY=ah-bh;
+  let nx=Math.floor(Math.random()*maxX);
+  let ny=Math.floor(Math.random()*maxY);
+  btn.style.left=nx+'px';
+  btn.style.top=ny+'px';
+  btn.style.right='auto';
+  btn.style.bottom='auto';
+  btn.style.transform='none';
+  document.getElementById('escMsg').textContent=runMsgs[escCount%runMsgs.length];
+  escCount++;
+}
+
+function pickMorning(){
+  document.getElementById('timeCard').style.display='none';
+  document.getElementById('mrgCard').style.display='block';
+}
+</script>
